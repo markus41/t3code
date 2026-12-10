@@ -57,6 +57,10 @@ export function createPreviewEnvironmentAtoms<R, E>(
       scheduler: lifecycleScheduler,
       concurrency: lifecycleConcurrency,
     }),
+    compareFixtureRoles: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:preview:compare-fixture-roles",
+      tag: WS_METHODS.previewCompareFixtureRoles,
+    }),
     close: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:preview:close",
       tag: WS_METHODS.previewClose,

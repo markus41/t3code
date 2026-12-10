@@ -50,6 +50,7 @@ interface Props {
   profileName: string | undefined;
   move?: { readonly label: string; readonly onMove: () => void };
   onReviewFlow?: (() => void) | undefined;
+  onCompareRoles?: (() => void) | undefined;
 }
 
 const MenuTriggerButton = () => (
@@ -78,6 +79,7 @@ export function PreviewMoreMenu({
   profileName,
   move,
   onReviewFlow,
+  onCompareRoles,
 }: Props) {
   const zoomLabel = `${Math.round(zoomFactor * 100)}%`;
   const disabled = !enabled;
@@ -102,6 +104,9 @@ export function PreviewMoreMenu({
         ) : null}
         {move ? <MenuItem onClick={move.onMove}>{move.label}</MenuItem> : null}
         {onReviewFlow ? <MenuItem onClick={onReviewFlow}>Review browser flow</MenuItem> : null}
+        {onCompareRoles ? (
+          <MenuItem onClick={onCompareRoles}>Compare fixture roles</MenuItem>
+        ) : null}
         <MenuItem onClick={onToggleDeviceToolbar} disabled={disabled}>
           {deviceToolbarVisible ? "Hide device toolbar" : "Show device toolbar"}
         </MenuItem>

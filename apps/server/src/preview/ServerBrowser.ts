@@ -35,6 +35,10 @@ import {
   type PreviewAutomationUploadInput,
   type PreviewAutomationWaitForInput,
   PreviewClearProfileError,
+  PreviewRoleComparisonError,
+  pricingFixtureBindingError,
+  type PreviewRoleComparisonInput,
+  type PreviewRoleComparisonResult,
   type PreviewEvent,
   type PreviewNavStatus,
   type PreviewSessionSnapshot,
@@ -57,6 +61,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
 import * as Schedule from "effect/Schedule";
+import * as Semaphore from "effect/Semaphore";
 import * as Schema from "effect/Schema";
 import * as Exit from "effect/Exit";
 import * as Scope from "effect/Scope";
@@ -78,6 +83,10 @@ import { resolveRootCliCommand } from "../cli/invocation.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as PreviewAutomationBroker from "../mcp/PreviewAutomationBroker.ts";
 import * as DesktopBrowserChannel from "./DesktopBrowserChannel.ts";
+import {
+  fixtureRoleComparisonAvailable,
+  runFixtureRoleComparison,
+} from "./FixtureRoleComparison.ts";
 import * as PreviewAgentActivity from "./PreviewAgentActivity.ts";
 import * as PreviewManager from "./Manager.ts";
 import * as ServerBrowserPage from "./ServerBrowserPage.ts";
@@ -254,6 +263,9 @@ export class ServerBrowser extends Context.Service<
     }) => Effect.Effect<Option.Option<{ readonly path: string; readonly fileName: string }>>;
 
     readonly clearProfile: (profileId: string) => Effect.Effect<void, PreviewClearProfileError>;
+    readonly compareFixtureRoles: (
+      input: PreviewRoleComparisonInput,
+    ) => Effect.Effect<PreviewRoleComparisonResult, PreviewRoleComparisonError>;
 
     readonly profileReporter: Effect.Effect<ProfileReporter, never, Scope.Scope>;
   }
@@ -2837,9 +2849,37 @@ const make = Effect.gen(function* () {
       catch: (cause) => new PreviewClearProfileError({ profileId, cause }),
     });
 
+  const fixtureComparisonSlot = yield* Semaphore.make(1);
+  const compareFixtureRoles = Effect.fn("ServerBrowser.compareFixtureRoles")(function* (
+    input: PreviewRoleComparisonInput,
+  ) {
+    if (!fixtureRoleComparisonAvailable(config.devUrl)) {
+      return yield* new PreviewRoleComparisonError({
+        message: "Pricing role comparison is available on a local development server.",
+      });
+    }
+    const problem = pricingFixtureBindingError(input.profiles);
+    if (problem) return yield* new PreviewRoleComparisonError({ message: problem });
+    return yield* fixtureComparisonSlot.withPermit(
+      Effect.tryPromise({
+        try: (signal) =>
+          runFixtureRoleComparison(
+            (profile, isolation) => contexts.contextFor(profile, isolation),
+            input,
+            signal,
+          ),
+        catch: () =>
+          new PreviewRoleComparisonError({
+            message: "The Pricing fixture did not complete in all three isolated profiles.",
+          }),
+      }),
+    );
+  });
+
   return ServerBrowser.of({
     attachViewer,
     clearProfile,
+    compareFixtureRoles,
     profileReporter,
     openDownload,
     answerFileChooser,

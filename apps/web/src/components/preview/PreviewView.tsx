@@ -65,6 +65,7 @@ import { showPreviewPopup } from "./showPreviewPopup";
 import { PreviewChromeRow } from "./PreviewChromeRow";
 import { PreviewEmptyState } from "./PreviewEmptyState";
 import { PreviewMoreMenu, type PreviewMoreMenuActions } from "./PreviewMoreMenu";
+import { useFixtureRoleComparison } from "./FixtureRoleComparison";
 import { useReviewedBrowserFlow } from "./ReviewedBrowserFlow";
 import { commitBrowserViewportChange } from "~/browser/browserViewportActions";
 import { browserResponsiveViewportForToggle, useBrowserDefaults } from "~/browser/browserDefaults";
@@ -217,6 +218,7 @@ export function PreviewView({
     available: serverOwnsRendering,
     ready: navStatus._tag === "Success",
   });
+  const roleComparison = useFixtureRoleComparison(threadRef.environmentId, serverOwnsRendering);
   const loading = desktopOverlay?.loading ?? navStatus._tag === "Loading";
   const canGoBack = desktopOverlay?.canGoBack ?? snapshot?.canGoBack ?? false;
   const canGoForward = desktopOverlay?.canGoForward ?? snapshot?.canGoForward ?? false;
@@ -930,6 +932,7 @@ export function PreviewView({
               }
               actions={moreMenuActions}
               onReviewFlow={reviewedFlow.start}
+              onCompareRoles={roleComparison.start}
               {...(moveTarget
                 ? { move: { label: moveLabel, onMove: () => void handleMoveTab() } }
                 : {})}
@@ -950,6 +953,7 @@ export function PreviewView({
         }
       />
       {reviewedFlow.panel}
+      {roleComparison.panel}
 
       <div ref={serverBodyRef} className="relative min-h-0 flex-1 overflow-hidden">
         {runtimeTabId && snapshot && isServerTab ? (

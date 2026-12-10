@@ -269,6 +269,11 @@ import {
   TerminalWriteInput,
 } from "./terminal.ts";
 import {
+  PreviewRoleComparisonError,
+  PreviewRoleComparisonInput,
+  PreviewRoleComparisonResult,
+} from "./previewRoleComparison.ts";
+import {
   DiscoveredLocalServerList,
   ConfiguredLocalServerUrls,
   PreviewCloseInput,
@@ -477,6 +482,7 @@ export const WS_METHODS = {
   previewOpen: "preview.open",
   previewResize: "preview.resize",
   previewAdjust: "preview.adjust",
+  previewCompareFixtureRoles: "preview.compareFixtureRoles",
   previewClose: "preview.close",
   previewList: "preview.list",
   previewClearProfile: "preview.clearProfile",
@@ -1607,6 +1613,12 @@ const WsPreviewAdjustRpc = Rpc.make(WS_METHODS.previewAdjust, {
   error: Schema.Union([PreviewError, EnvironmentAuthorizationError]),
 });
 
+const WsPreviewCompareFixtureRolesRpc = Rpc.make(WS_METHODS.previewCompareFixtureRoles, {
+  payload: PreviewRoleComparisonInput,
+  success: PreviewRoleComparisonResult,
+  error: Schema.Union([PreviewRoleComparisonError, EnvironmentAuthorizationError]),
+});
+
 const WsPreviewCloseRpc = Rpc.make(WS_METHODS.previewClose, {
   payload: PreviewCloseInput,
   error: Schema.Union([PreviewError, EnvironmentAuthorizationError]),
@@ -2161,6 +2173,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsPreviewOpenRpc,
   WsPreviewResizeRpc,
   WsPreviewAdjustRpc,
+  WsPreviewCompareFixtureRolesRpc,
   WsPreviewCloseRpc,
   WsPreviewListRpc,
   WsPreviewClearProfileRpc,
