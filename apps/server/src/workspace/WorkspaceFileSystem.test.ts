@@ -4,6 +4,7 @@ import * as NodeFSP from "node:fs/promises";
 
 import * as NodePath from "@effect/platform-node/NodePath";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
+import * as Digest from "effect/crypto/Digest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it, describe, expect } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -92,6 +93,37 @@ const writeTextFile = Effect.fn("writeTextFile")(function* (
 });
 
 it.layer(layerTest, { excludeTestServices: true })("WorkspaceFileSystemLive", (it) => {
+  it.effect("receives exact bytes and never replaces an existing file", () =>
+    Effect.gen(function* () {
+      const service = yield* WorkspaceFileSystem.WorkspaceFileSystem;
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const cwd = yield* makeTempDir;
+      const staging = yield* makeTempDir;
+      const sourcePath = path.join(staging, "upload");
+      const bytes = Buffer.from([10, 0, 13, 255]);
+      const digest = yield* Digest.Digest;
+      const sha256 = Buffer.from(yield* digest.digest(Digest.sha256, bytes)).toString("hex");
+      yield* fs.writeFile(sourcePath, bytes);
+      const source = { path: sourcePath, sizeBytes: bytes.length, sha256 };
+      const destination = { cwd, relativePath: "report.bin" };
+
+      const incorrect = yield* service
+        .receiveAttachment(destination, { ...source, sha256: "0".repeat(64) })
+        .pipe(Effect.flip);
+      expect(incorrect.reason).toBe("invalid-bytes");
+      expect(yield* fs.exists(path.join(cwd, "report.bin"))).toBe(false);
+
+      const result = yield* service.receiveAttachment(destination, source);
+      expect(result).toEqual({ relativePath: "report.bin", bytes: bytes.length, sha256 });
+      expect(yield* fs.readFile(path.join(cwd, result.relativePath))).toEqual(bytes);
+      const conflict = yield* service.receiveAttachment(destination, source).pipe(Effect.flip);
+      expect(conflict.reason).toBe("destination-exists");
+      expect(yield* fs.readFile(path.join(cwd, result.relativePath))).toEqual(bytes);
+      expect(yield* fs.readDirectory(cwd)).toEqual(["report.bin"]);
+    }),
+  );
+
   describe("getMetadata", () => {
     it.effect(
       "reports actual kinds for extensionless files, dotfiles, and dotted directories",

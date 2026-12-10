@@ -132,11 +132,11 @@ function deletePendingUpload(environmentId: EnvironmentId, attachmentId: string)
   });
 }
 
-function uploadBytes(input: {
+export function uploadBytes(input: {
   readonly url: string;
-  readonly file: File;
+  readonly file: Blob;
   readonly mimeType: string;
-  readonly onProgress: (progress: number) => void;
+  readonly onProgress?: (progress: number) => void;
 }): { readonly done: Promise<void>; readonly abort: () => void } {
   const xhr = new XMLHttpRequest();
   const done = new Promise<void>((resolve, reject) => {
@@ -145,7 +145,7 @@ function uploadBytes(input: {
     xhr.setRequestHeader("Content-Type", input.mimeType);
     xhr.upload.addEventListener("progress", (event) => {
       if (event.lengthComputable && event.total > 0) {
-        input.onProgress(event.loaded / event.total);
+        input.onProgress?.(event.loaded / event.total);
       }
     });
     xhr.addEventListener("load", () => {

@@ -8,6 +8,8 @@ import type {
   FilesystemGetMetadataResult,
   ProjectReadFileInput,
   ProjectReadFileResult,
+  ProjectReceiveAttachmentError,
+  ProjectReceiveAttachmentResult,
   ProjectWriteFileInput,
   ProjectWriteFileResult,
 } from "@t3tools/contracts";
@@ -26,6 +28,11 @@ import * as KnownWorkspaces from "./KnownWorkspaces.ts";
 import * as WorkspaceEntries from "./WorkspaceEntries.ts";
 import * as WorkspacePaths from "./WorkspacePaths.ts";
 import { fileHeaderMimeType } from "./fileHeaderMimeType.ts";
+import {
+  createVerifiedFile,
+  destinationUnavailable,
+  type VerifiedFileSource,
+} from "./verifiedFileCreate.ts";
 
 const PROJECT_READ_FILE_MAX_BYTES = 1024 * 1024;
 
@@ -130,6 +137,10 @@ export class WorkspaceFileSystem extends Context.Service<
       | WorkspacePaths.WorkspacePathOutsideRootError
       | KnownWorkspaces.UnknownWorkspaceError
     >;
+    readonly receiveAttachment: (
+      input: Pick<ProjectWriteFileInput, "cwd" | "relativePath">,
+      source: VerifiedFileSource,
+    ) => Effect.Effect<ProjectReceiveAttachmentResult, ProjectReceiveAttachmentError>;
   }
 >()("t3/workspace/WorkspaceFileSystem") {}
 
@@ -460,7 +471,7 @@ export const make = Effect.gen(function* () {
 
   // Resolve existing ancestors and reject dangling links so creation cannot follow symlinks outside root.
   const resolveWriteTarget = Effect.fn("WorkspaceFileSystem.resolveWriteTarget")(function* (
-    input: ProjectWriteFileInput,
+    input: Pick<ProjectWriteFileInput, "cwd" | "relativePath">,
   ) {
     const target = yield* workspacePaths.resolveRelativePathWithinRoot({
       workspaceRoot: input.cwd,
@@ -592,7 +603,16 @@ export const make = Effect.gen(function* () {
     return { relativePath: target.relativePath };
   });
 
-  return WorkspaceFileSystem.of({ getMetadata, readFile, writeFile });
+  const receiveAttachment: WorkspaceFileSystem["Service"]["receiveAttachment"] = Effect.fn(
+    "WorkspaceFileSystem.receiveAttachment",
+  )(function* (input, source) {
+    yield* knownWorkspaces.assertContains(input.cwd).pipe(Effect.mapError(destinationUnavailable));
+    const target = yield* resolveWriteTarget(input).pipe(Effect.mapError(destinationUnavailable));
+    const receipt = yield* createVerifiedFile(source, target.realTargetPath);
+    return { ...receipt, relativePath: target.relativePath };
+  });
+
+  return WorkspaceFileSystem.of({ getMetadata, readFile, writeFile, receiveAttachment });
 });
 
 export const layer = Layer.effect(WorkspaceFileSystem, make);

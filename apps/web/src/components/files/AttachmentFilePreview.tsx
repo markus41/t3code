@@ -29,6 +29,7 @@ import { PreviewImage } from "./PreviewImage";
 import { AudioPreview } from "./AudioPreview";
 import { BrowserDocumentFrame } from "./BrowserDocumentFrame";
 import { DelimitedTablePreview } from "./DelimitedTablePreview";
+import { SendAttachmentAction } from "./SendAttachmentAction";
 import {
   FILE_SURFACE_SUBHEADER_CLASS,
   FileSurfaceAction,
@@ -455,6 +456,17 @@ export function AttachmentFilePreview(props: {
             <DownloadIcon className="size-3.5" />
           </FileSurfaceAction>
         ) : null}
+        <SendAttachmentAction
+          sourceEnvironmentId={props.asset?.environmentId}
+          attachmentId={attachmentId}
+          localFile={props.file}
+          source={{
+            name: props.name,
+            mimeType: props.mimeType,
+            sizeBytes: props.sizeBytes,
+            authorizeDownload: prepareDownload,
+          }}
+        />
         {props.onRemove ? (
           <FileSurfaceAction label="Remove from draft" onPress={props.onRemove}>
             <Trash2Icon className="size-3.5" />

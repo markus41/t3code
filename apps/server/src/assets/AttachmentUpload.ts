@@ -4,6 +4,9 @@ import * as NodeFSP from "node:fs/promises";
 import {
   ATTACHMENT_UPLOAD_URL_TTL_MS,
   type AttachmentCreateUploadUrlInput,
+  ProjectReceiveAttachmentError,
+  type ProjectReceiveAttachmentInput,
+  PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   AttachmentUploadSigningKeyError,
 } from "@t3tools/contracts";
 import { isSvgAttachment } from "@t3tools/shared/image";
@@ -32,6 +35,7 @@ import * as AssetSigner from "./AssetSigner.ts";
 import * as ServerConfig from "../config.ts";
 import { inferImageExtension } from "../imageMime.ts";
 import * as DocumentText from "../provider/DocumentText.ts";
+import * as WorkspaceFileSystem from "../workspace/WorkspaceFileSystem.ts";
 
 export const ATTACHMENT_UPLOAD_ROUTE_PREFIX = "/api/attachments/upload";
 
@@ -286,4 +290,38 @@ export const deletePendingAttachment = Effect.fn("AttachmentUpload.deletePending
   const fileSystem = yield* FileSystem.FileSystem;
   yield* fileSystem.remove(attachmentPath, { force: true }).pipe(Effect.orElseSucceed(() => {}));
   yield* fileSystem.remove(`${attachmentPath}.txt`, { force: true }).pipe(Effect.ignore);
+});
+
+export const receivePendingAttachment = Effect.fn("AttachmentUpload.receivePending")(function* (
+  input: ProjectReceiveAttachmentInput,
+) {
+  const claims = yield* validateAttachmentUploadToken(input.uploadToken);
+  if (
+    claims?.type !== "file" ||
+    parseThreadSegmentFromAttachmentId(claims.attachmentId) !== PENDING_ATTACHMENT_THREAD_SEGMENT ||
+    !Number.isSafeInteger(claims.sizeBytes) ||
+    claims.sizeBytes < 1 ||
+    claims.sizeBytes > PROVIDER_SEND_TURN_MAX_FILE_BYTES
+  ) {
+    return yield* new ProjectReceiveAttachmentError({
+      reason: "upload-unavailable",
+      message: "This upload is unavailable on the selected machine. Send it again.",
+    });
+  }
+  const config = yield* ServerConfig.ServerConfig;
+  const source = resolveAttachmentPathById({
+    attachmentsDir: config.attachmentsDir,
+    attachmentId: claims.attachmentId,
+  });
+  if (!source) {
+    return yield* new ProjectReceiveAttachmentError({
+      reason: "upload-unavailable",
+      message: "The uploaded file is unavailable. Send it again.",
+    });
+  }
+  const workspace = yield* WorkspaceFileSystem.WorkspaceFileSystem;
+  return yield* workspace.receiveAttachment(
+    { cwd: input.cwd, relativePath: input.relativePath },
+    { path: source, sizeBytes: claims.sizeBytes, sha256: input.sha256 },
+  );
 });

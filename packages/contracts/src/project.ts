@@ -518,6 +518,39 @@ export const ProjectWriteFileResult = Schema.Struct({
 });
 export type ProjectWriteFileResult = typeof ProjectWriteFileResult.Type;
 
+const AttachmentDigest = Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/));
+
+export const ProjectReceiveAttachmentInput = Schema.Struct({
+  cwd: ProjectWriteFileInput.fields.cwd,
+  relativePath: ProjectWriteFileInput.fields.relativePath,
+  uploadToken: TrimmedNonEmptyString.check(
+    Schema.isMaxLength(4096),
+    Schema.isPattern(/^[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+$/),
+  ),
+  sha256: AttachmentDigest,
+});
+export type ProjectReceiveAttachmentInput = typeof ProjectReceiveAttachmentInput.Type;
+
+export const ProjectReceiveAttachmentResult = Schema.Struct({
+  relativePath: ProjectWriteFileResult.fields.relativePath,
+  bytes: PositiveInt,
+  sha256: AttachmentDigest,
+});
+export type ProjectReceiveAttachmentResult = typeof ProjectReceiveAttachmentResult.Type;
+
+export class ProjectReceiveAttachmentError extends Schema.TaggedError<ProjectReceiveAttachmentError>()(
+  "ProjectReceiveAttachmentError",
+  {
+    reason: Schema.Literals([
+      "upload-unavailable",
+      "invalid-bytes",
+      "destination-exists",
+      "destination-unavailable",
+    ]),
+    message: TrimmedNonEmptyString,
+  },
+) {}
+
 export const ProjectEnsureScratchResult = Schema.Struct({
   projectId: ProjectId,
 });

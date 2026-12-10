@@ -228,5 +228,17 @@ export function createProjectEnvironmentAtoms<R, E>(
             fileMetadata.refreshPath(environmentId, path, registry);
         }),
     }),
+    receiveAttachment: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:projects:receive-attachment",
+      tag: WS_METHODS.projectsReceiveAttachment,
+      onSuccess: ({ environmentId, input }, registry, result) =>
+        Effect.sync(() =>
+          fileMetadata.refreshPath(
+            environmentId,
+            resolveWorkspaceFilePath(result.relativePath, input.cwd),
+            registry,
+          ),
+        ),
+    }),
   };
 }
