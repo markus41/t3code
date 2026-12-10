@@ -23221,5 +23221,16 @@
   "ca834f7ebabb9f37": [["label"], ": ", ["used"], " % usado entre ", ["accounts"], " cuentas"],
   "39b83a62239554fc": "Restablecer la dirección de las barras de límites de uso al valor predeterminado",
   "1d28859f957f9a4b": "Usado",
-  "4817dcff4ca87b3a": ["Debería haberse usado un ", ["elapsed"], "% a estas alturas"]
+  "4817dcff4ca87b3a": ["Debería haberse usado un ", ["elapsed"], "% a estas alturas"],
+  "946d4b92bb887789": "No se pudo volver a abrir la página guardada",
+  "d2c40581e1a532a6": "El perfil de navegador guardado no está disponible",
+  "db8b670904c738d8": "No se pudieron cargar los perfiles de navegador",
+  "951d715962e6e4aa": "Punto de reanudación del navegador",
+  "066f1ae6745947f4": "Comprobando la página guardada…",
+  "f8a900a3d4f8225f": "La URL y el título de la pestaña coinciden",
+  "cf824ef6cb471cd9": "Esta página no coincide con el punto de reanudación. Comprueba si has iniciado sesión.",
+  "201d23b39a70d0df": "Reanudar",
+  "44b35526644a4fe0": "Reemplazar",
+  "a3796c57b612a686": "Guardar la página actual",
+  "c0880676601e846f": "Punto de reanudación del navegador"
 }

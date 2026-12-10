@@ -24856,5 +24856,16 @@
   "ca834f7ebabb9f37": [["label"], ": wykorzystano ", ["used"], "% na ", ["accounts"], " kontach"],
   "39b83a62239554fc": "Zresetuj kierunek pasków limitów użycia do domyślnego",
   "1d28859f957f9a4b": "Wykorzystano",
-  "4817dcff4ca87b3a": ["Do tej pory wykorzystano ", ["elapsed"], "%"]
+  "4817dcff4ca87b3a": ["Do tej pory wykorzystano ", ["elapsed"], "%"],
+  "946d4b92bb887789": "Nie udało się ponownie otworzyć zapisanej strony",
+  "d2c40581e1a532a6": "Zapisany profil przeglądarki jest niedostępny",
+  "db8b670904c738d8": "Nie udało się wczytać profili przeglądarki",
+  "951d715962e6e4aa": "Punkt wznowienia w przeglądarce",
+  "066f1ae6745947f4": "Sprawdzanie zapisanej strony…",
+  "f8a900a3d4f8225f": "Adres URL i tytuł karty są zgodne",
+  "cf824ef6cb471cd9": "Ta strona różni się od punktu wznowienia. Sprawdź, czy jesteś zalogowany.",
+  "201d23b39a70d0df": "Wznów",
+  "44b35526644a4fe0": "Zastąp",
+  "a3796c57b612a686": "Zapisz bieżącą stronę",
+  "c0880676601e846f": "Punkt wznowienia w przeglądarce"
 }

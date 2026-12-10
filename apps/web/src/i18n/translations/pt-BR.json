@@ -23229,5 +23229,16 @@
   "ca834f7ebabb9f37": [["label"], ": ", ["used"], "% usado em ", ["accounts"], " contas"],
   "39b83a62239554fc": "Redefinir a direção das barras de limite de uso para o padrão",
   "1d28859f957f9a4b": "Usado",
-  "4817dcff4ca87b3a": [["elapsed"], "% usado até agora"]
+  "4817dcff4ca87b3a": [["elapsed"], "% usado até agora"],
+  "946d4b92bb887789": "Não foi possível reabrir a página salva",
+  "d2c40581e1a532a6": "O perfil de navegador salvo não está disponível",
+  "db8b670904c738d8": "Não foi possível carregar os perfis do navegador",
+  "951d715962e6e4aa": "Ponto de retomada do navegador",
+  "066f1ae6745947f4": "Verificando a página salva…",
+  "f8a900a3d4f8225f": "O URL e o título da aba correspondem",
+  "cf824ef6cb471cd9": "Esta página difere do ponto de retomada. Verifique se você está conectado.",
+  "201d23b39a70d0df": "Retomar",
+  "44b35526644a4fe0": "Substituir",
+  "a3796c57b612a686": "Salvar página atual",
+  "c0880676601e846f": "Ponto de retomada do navegador"
 }

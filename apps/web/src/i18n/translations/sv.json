@@ -23062,5 +23062,16 @@
   "ca834f7ebabb9f37": [["label"], ": ", ["used"], " % använt över ", ["accounts"], " konton"],
   "39b83a62239554fc": "Återställ riktning för användningsgränsstaplar till standard",
   "1d28859f957f9a4b": "Använt",
-  "4817dcff4ca87b3a": [["elapsed"], " % använt vid det här laget"]
+  "4817dcff4ca87b3a": [["elapsed"], " % använt vid det här laget"],
+  "946d4b92bb887789": "Det gick inte att öppna den sparade sidan igen",
+  "d2c40581e1a532a6": "Den sparade webbläsarprofilen är inte tillgänglig",
+  "db8b670904c738d8": "Det gick inte att läsa in webbläsarprofilerna",
+  "951d715962e6e4aa": "Återupptagningspunkt i webbläsaren",
+  "066f1ae6745947f4": "Kontrollerar den sparade sidan…",
+  "f8a900a3d4f8225f": "URL och flikrubrik stämmer överens",
+  "cf824ef6cb471cd9": "Sidan skiljer sig från återupptagningspunkten. Kontrollera att du är inloggad.",
+  "201d23b39a70d0df": "Återuppta",
+  "44b35526644a4fe0": "Ersätt",
+  "a3796c57b612a686": "Spara aktuell sida",
+  "c0880676601e846f": "Återupptagningspunkt i webbläsaren"
 }

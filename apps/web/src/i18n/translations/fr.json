@@ -23328,5 +23328,16 @@
   "ca834f7ebabb9f37": [["label"], " : ", ["used"], " % utilisé sur ", ["accounts"], " comptes"],
   "39b83a62239554fc": "Réinitialiser le sens des barres de limite d’utilisation à la valeur par défaut",
   "1d28859f957f9a4b": "Utilisé",
-  "4817dcff4ca87b3a": [["elapsed"], " % utilisé à ce stade"]
+  "4817dcff4ca87b3a": [["elapsed"], " % utilisé à ce stade"],
+  "946d4b92bb887789": "Impossible de rouvrir la page enregistrée",
+  "d2c40581e1a532a6": "Le profil de navigateur enregistré est indisponible",
+  "db8b670904c738d8": "Impossible de charger les profils de navigateur",
+  "951d715962e6e4aa": "Point de reprise du navigateur",
+  "066f1ae6745947f4": "Vérification de la page enregistrée…",
+  "f8a900a3d4f8225f": "L’URL et le titre de l’onglet correspondent",
+  "cf824ef6cb471cd9": "Cette page diffère du point de reprise. Vérifiez que vous êtes connecté.",
+  "201d23b39a70d0df": "Reprendre",
+  "44b35526644a4fe0": "Remplacer",
+  "a3796c57b612a686": "Enregistrer la page actuelle",
+  "c0880676601e846f": "Point de reprise du navigateur"
 }

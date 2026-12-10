@@ -22921,5 +22921,16 @@
   "ca834f7ebabb9f37": [["label"], ": ", ["used"], "% used across ", ["accounts"], " accounts"],
   "39b83a62239554fc": "Reset usage limit bar direction to default",
   "1d28859f957f9a4b": "Used",
-  "4817dcff4ca87b3a": [["elapsed"], "% used by now"]
+  "4817dcff4ca87b3a": [["elapsed"], "% used by now"],
+  "946d4b92bb887789": "Could not reopen the saved page",
+  "d2c40581e1a532a6": "Saved browser profile is unavailable",
+  "db8b670904c738d8": "Could not load browser profiles",
+  "951d715962e6e4aa": "Browser checkpoint",
+  "066f1ae6745947f4": "Checking the saved page…",
+  "f8a900a3d4f8225f": "URL and tab title match",
+  "cf824ef6cb471cd9": "This page differs from the checkpoint. Check whether you’re signed in.",
+  "201d23b39a70d0df": "Resume",
+  "44b35526644a4fe0": "Replace",
+  "a3796c57b612a686": "Save current page",
+  "c0880676601e846f": "Browser checkpoint"
 }
