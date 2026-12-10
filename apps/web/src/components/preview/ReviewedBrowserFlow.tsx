@@ -93,7 +93,7 @@ function AddReviewedStep({
         <div className="min-w-32 flex-1">
           <Input
             aria-label="Exact element name"
-            placeholder="Exact element name"
+            placeholder="Element name"
             size="sm"
             value={name}
             maxLength={REVIEWED_BROWSER_FLOW_MAX_NAME}
