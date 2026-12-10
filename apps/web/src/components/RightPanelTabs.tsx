@@ -148,6 +148,7 @@ export interface RightPanelTabsProps {
   defaultWidth?: number;
   inlineSize?: PreviewPanelInlineSize;
   layoutControls?: ReactNode;
+  resumeBrowserCheckpoint?: ReactNode;
   selectionScope?: string | null;
   surfaces: readonly RightPanelSurface[];
   environmentId: EnvironmentId | null;
@@ -367,6 +368,7 @@ function SurfaceMenuItem(props: {
 
 function RightPanelEmptyState(props: {
   open: boolean;
+  resumeBrowserCheckpoint?: ReactNode;
   onAddBrowser: () => void;
   onAddBrowserInProfile: (profileId: string) => void;
   browserProfiles: ReadonlyArray<{ readonly id: string; readonly name: string }>;
@@ -561,6 +563,7 @@ function RightPanelEmptyState(props: {
       )}
     >
       <div className="w-full max-w-xs py-6">
+        {props.resumeBrowserCheckpoint}
         <h3 className="mb-3 text-center font-medium text-foreground text-sm">
           <T>Open a surface</T>
         </h3>
@@ -1950,6 +1953,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
         {props.activeSurfaceId === null ? (
           <RightPanelEmptyState
             open={props.open ?? true}
+            resumeBrowserCheckpoint={props.resumeBrowserCheckpoint}
             onAddBrowser={props.onAddBrowser}
             onAddBrowserInProfile={props.onAddBrowserInProfile}
             browserProfiles={browserProfiles}

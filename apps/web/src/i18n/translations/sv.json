@@ -23071,7 +23071,12 @@
   "f8a900a3d4f8225f": "URL och flikrubrik stämmer överens",
   "cf824ef6cb471cd9": "Sidan skiljer sig från återupptagningspunkten. Kontrollera att du är inloggad.",
   "201d23b39a70d0df": "Återuppta",
-  "44b35526644a4fe0": "Ersätt",
-  "a3796c57b612a686": "Spara aktuell sida",
-  "c0880676601e846f": "Återupptagningspunkt i webbläsaren"
+  "c0880676601e846f": "Återupptagningspunkt i webbläsaren",
+  "2ab941d813be5c00": "Hantera återupptagningspunkt",
+  "1315449120823f15": "Sparad webbläsarsida",
+  "58ba1373fdc96b5b": "Återuppta sparad webbläsarsida",
+  "d0b8bf20c707960f": ["Webbläsarprofil ", { "i": 1, "v": "v" }],
+  "1c2e3a2661675b3d": "Spara den här sidan i stället",
+  "9d64e5e579704e37": "Ta bort återupptagningspunkt",
+  "bdcc7936ad84840b": "Spara aktuell sida"
 }

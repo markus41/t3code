@@ -22930,7 +22930,12 @@
   "f8a900a3d4f8225f": "URL and tab title match",
   "cf824ef6cb471cd9": "This page differs from the checkpoint. Check whether you’re signed in.",
   "201d23b39a70d0df": "Resume",
-  "44b35526644a4fe0": "Replace",
-  "a3796c57b612a686": "Save current page",
-  "c0880676601e846f": "Browser checkpoint"
+  "c0880676601e846f": "Browser checkpoint",
+  "2ab941d813be5c00": "Manage checkpoint",
+  "1315449120823f15": "Saved browser page",
+  "58ba1373fdc96b5b": "Resume saved browser page",
+  "d0b8bf20c707960f": ["Browser profile ", { "i": 1, "v": "v" }],
+  "1c2e3a2661675b3d": "Save this page instead",
+  "9d64e5e579704e37": "Remove checkpoint",
+  "bdcc7936ad84840b": "Save current page"
 }

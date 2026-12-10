@@ -24865,7 +24865,12 @@
   "f8a900a3d4f8225f": "Adres URL i tytuł karty są zgodne",
   "cf824ef6cb471cd9": "Ta strona różni się od punktu wznowienia. Sprawdź, czy jesteś zalogowany.",
   "201d23b39a70d0df": "Wznów",
-  "44b35526644a4fe0": "Zastąp",
-  "a3796c57b612a686": "Zapisz bieżącą stronę",
-  "c0880676601e846f": "Punkt wznowienia w przeglądarce"
+  "c0880676601e846f": "Punkt wznowienia w przeglądarce",
+  "2ab941d813be5c00": "Zarządzaj punktem wznowienia",
+  "1315449120823f15": "Zapisana strona przeglądarki",
+  "58ba1373fdc96b5b": "Wznów zapisaną stronę",
+  "d0b8bf20c707960f": ["Profil przeglądarki ", { "i": 1, "v": "v" }],
+  "1c2e3a2661675b3d": "Zapisz tę stronę zamiast poprzedniej",
+  "9d64e5e579704e37": "Usuń punkt wznowienia",
+  "bdcc7936ad84840b": "Zapisz bieżącą stronę"
 }

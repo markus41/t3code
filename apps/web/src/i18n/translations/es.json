@@ -23230,7 +23230,12 @@
   "f8a900a3d4f8225f": "La URL y el título de la pestaña coinciden",
   "cf824ef6cb471cd9": "Esta página no coincide con el punto de reanudación. Comprueba si has iniciado sesión.",
   "201d23b39a70d0df": "Reanudar",
-  "44b35526644a4fe0": "Reemplazar",
-  "a3796c57b612a686": "Guardar la página actual",
-  "c0880676601e846f": "Punto de reanudación del navegador"
+  "c0880676601e846f": "Punto de reanudación del navegador",
+  "2ab941d813be5c00": "Gestionar punto de reanudación",
+  "1315449120823f15": "Página guardada del navegador",
+  "58ba1373fdc96b5b": "Reanudar la página guardada",
+  "d0b8bf20c707960f": ["Perfil de navegador ", { "i": 1, "v": "v" }],
+  "1c2e3a2661675b3d": "Guardar esta página en su lugar",
+  "9d64e5e579704e37": "Quitar punto de reanudación",
+  "bdcc7936ad84840b": "Guardar la página actual"
 }

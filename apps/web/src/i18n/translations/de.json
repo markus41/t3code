@@ -23301,7 +23301,12 @@
   "f8a900a3d4f8225f": "URL und Tabtitel stimmen überein",
   "cf824ef6cb471cd9": "Diese Seite weicht vom Checkpoint ab. Prüfe, ob du angemeldet bist.",
   "201d23b39a70d0df": "Fortsetzen",
-  "44b35526644a4fe0": "Ersetzen",
-  "a3796c57b612a686": "Aktuelle Seite speichern",
-  "c0880676601e846f": "Browser-Checkpoint"
+  "c0880676601e846f": "Browser-Checkpoint",
+  "2ab941d813be5c00": "Checkpoint verwalten",
+  "1315449120823f15": "Gespeicherte Browserseite",
+  "58ba1373fdc96b5b": "Gespeicherte Browserseite fortsetzen",
+  "d0b8bf20c707960f": ["Browserprofil ", { "i": 1, "v": "v" }],
+  "1c2e3a2661675b3d": "Stattdessen diese Seite speichern",
+  "9d64e5e579704e37": "Checkpoint entfernen",
+  "bdcc7936ad84840b": "Aktuelle Seite speichern"
 }

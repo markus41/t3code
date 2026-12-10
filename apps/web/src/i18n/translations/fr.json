@@ -23337,7 +23337,12 @@
   "f8a900a3d4f8225f": "L’URL et le titre de l’onglet correspondent",
   "cf824ef6cb471cd9": "Cette page diffère du point de reprise. Vérifiez que vous êtes connecté.",
   "201d23b39a70d0df": "Reprendre",
-  "44b35526644a4fe0": "Remplacer",
-  "a3796c57b612a686": "Enregistrer la page actuelle",
-  "c0880676601e846f": "Point de reprise du navigateur"
+  "c0880676601e846f": "Point de reprise du navigateur",
+  "2ab941d813be5c00": "Gérer le point de reprise",
+  "1315449120823f15": "Page enregistrée du navigateur",
+  "58ba1373fdc96b5b": "Reprendre la page enregistrée",
+  "d0b8bf20c707960f": ["Profil de navigateur ", { "i": 1, "v": "v" }],
+  "1c2e3a2661675b3d": "Enregistrer cette page à la place",
+  "9d64e5e579704e37": "Supprimer le point de reprise",
+  "bdcc7936ad84840b": "Enregistrer la page actuelle"
 }

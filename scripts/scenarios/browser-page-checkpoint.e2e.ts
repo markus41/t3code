@@ -47,14 +47,17 @@ test(
       await browser.keyboard.press("Escape");
       await screen.getByRole("button", `Close ${title}`).tap();
       await screen.getByRole("button", "Toggle right panel").tap();
-      await screen.getByRole("button", "Browser B").tap();
-      await checkpoint.tap();
-      await screen.getByRole("button", "Resume", { exact: true }).tap();
+      await expect(screen.getByRole("button", "Browser B")).toBeVisible();
+      await app.screenshot("panel-after-close");
+      const resume = screen.getByRole("button", "Resume saved browser page");
+      await expect(resume).toBeVisible();
+      await resume.tap();
       await expect(location).toHaveValue(`${origin}/audit/failed`);
       const match = screen.getByText("URL and tab title match");
       const checkpointTitle = screen.getByText("Browser checkpoint", { exact: true });
       if (!(await checkpointTitle.isVisible())) await checkpoint.tap();
       await expect(match).toBeVisible();
+      await expect(screen.getByRole("button", "Manage checkpoint")).toBeVisible();
       await app.screenshot("resumed-audit-filter");
 
       signedIn = false;
@@ -66,6 +69,10 @@ test(
       if (!(await checkpointTitle.isVisible())) await checkpoint.tap();
       await expect(mismatch).toBeVisible();
       await app.screenshot("signed-out-mismatch");
+      await screen.getByRole("button", "Manage checkpoint").tap();
+      await expect(screen.getByRole("menuitem", "Save this page instead")).toBeVisible();
+      await screen.getByRole("menuitem", "Remove checkpoint").tap();
+      await expect(screen.getByRole("button", "Resume", { exact: true })).not.toBeVisible();
     } finally {
       await new Promise<void>((resolve) => server.close(() => resolve()));
     }
