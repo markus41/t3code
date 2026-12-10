@@ -49,6 +49,7 @@ interface Props {
   nativePictureInPicture: boolean;
   profileName: string | undefined;
   move?: { readonly label: string; readonly onMove: () => void };
+  onReviewFlow?: (() => void) | undefined;
 }
 
 const MenuTriggerButton = () => (
@@ -76,6 +77,7 @@ export function PreviewMoreMenu({
   nativePictureInPicture,
   profileName,
   move,
+  onReviewFlow,
 }: Props) {
   const zoomLabel = `${Math.round(zoomFactor * 100)}%`;
   const disabled = !enabled;
@@ -99,6 +101,7 @@ export function PreviewMoreMenu({
           </MenuItem>
         ) : null}
         {move ? <MenuItem onClick={move.onMove}>{move.label}</MenuItem> : null}
+        {onReviewFlow ? <MenuItem onClick={onReviewFlow}>Review browser flow</MenuItem> : null}
         <MenuItem onClick={onToggleDeviceToolbar} disabled={disabled}>
           {deviceToolbarVisible ? "Hide device toolbar" : "Show device toolbar"}
         </MenuItem>
